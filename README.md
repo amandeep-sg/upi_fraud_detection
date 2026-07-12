@@ -8,7 +8,7 @@ For the project, the data is sourced from Kaggle: [Link](https://www.kaggle.com/
 
 The data set contains 18 columns as follow. Total number of rows in the table are 1,51,668. The table contains both
 
-Among 18 columns, **is_fraud** is the target variable and remaining are independent variables. **is_fraud** has a data type int64 but it is a binomial random variable with two values [0,1]
+Among 18 columns, **is_fraud** is the target variable and remaining are independent variables. **is_fraud** has a data type int64 but it is a binomial random variable with two values {0,1}
 
 **Observations**
 
@@ -66,19 +66,19 @@ To dig deeper, we will split the amount data into two sections, less than median
 
 - The skewness of set G is -1.20669 and kurtosis is 12.99721. This indicates that the distribution of amount variable in set G is skewed to the left and has heavy tails.
 
-| stats    | less than median | greater than median |
-| -------- | ---------------- | ------------------- |
-| count    | 75833            | 75835               |
-| mean     | 888.131          | 7355.9              |
-| std      | 510.916          | 13205.5             |
-| min      | 1.67             | 1769.87             |
-| 25%      | 445.92           | 2224.23             |
-| 50%      | 887.93           | 2672.47             |
-| 75%      | 1333             | 5122.82             |
-| max      | 1769.86          | 99935.4             |
-| median   | 887.93           | 2672.47             |
-| skewness | -0.00280         | -1.20669            |
-| kurtosis | 3.52210          | 12.99721            |
+| stats    | less than median(L) | greater than median(G) |
+| -------- | ------------------- | ---------------------- |
+| count    | 75833               | 75835                  |
+| mean     | 888.131             | 7355.9                 |
+| std      | 510.916             | 13205.5                |
+| min      | 1.67                | 1769.87                |
+| 25%      | 445.92              | 2224.23                |
+| 50%      | 887.93              | 2672.47                |
+| 75%      | 1333                | 5122.82                |
+| max      | 1769.86             | 99935.4                |
+| median   | 887.93              | 2672.47                |
+| skewness | -0.00280            | -1.20669               |
+| kurtosis | 3.52210             | 12.99721               |
 
 | less than median                                                  | greater than median                                                  |
 | ----------------------------------------------------------------- | -------------------------------------------------------------------- |
@@ -88,7 +88,7 @@ To dig deeper, we will split the amount data into two sections, less than median
 
 There all total 30208 peer-to-merchant transactions across following categories. The volume of transactions are fairly uniformly distributed across these nine categories
 
-> Note: The probability column is conditional probability of a transaction belonging to a particular merchant_category provided it is a peer-to-merchant transaction
+> Note: The probability column is conditional probability of a transaction belonging to a particular merchant_category given transaction is a peer-to-merchant transaction
 
 | sno | merchant_category | count | probability |
 | --- | ----------------- | ----- | ----------- |
@@ -151,3 +151,16 @@ The following table gives us the transaction amount descriptive analysis by tran
 |   1 | P2M              | 30208 | 4028.95 | 9634.18 | 10.16 |  901.84 | 1769.89 | 2661.69 | 99188.3 |
 |   2 | P2P              | 91557 | 4172.72 | 9953.94 |  1.67 |     884 | 1773.75 | 2682.16 | 99852.4 |
 |   3 | Recharge         | 14908 | 4148.42 |   10213 | 10.14 | 879.553 | 1753.36 | 2654.18 | 97625.9 |
+
+## Amount vs Timestamp
+
+Following is the scatter created between timestamp (x axis) and amount (y axis). The dots are colored based on the transaction type as shown in the graph.
+
+The scatter plot show the transactions of different transaction_type are fairly distributed across the timestamp
+
+- P2P: skyblue (1)
+- P2M: green (2)
+- Bill Payment: orange (3)
+- Recharge: magenta (4)
+
+![scatter plot between timestamp vs amount](plots/image-4.png)
